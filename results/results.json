@@ -1,0 +1,63 @@
+{
+  "best_model_metrics": {
+    "mae": 0.3058,
+    "rmse": 0.3799,
+    "mape": 3.6638,
+    "val_loss": 0.3250,
+    "best_epoch": 0
+  },
+  "final_epoch_metrics": {
+    "mae": 0.5298,
+    "rmse": 0.6417,
+    "mape": 1.6547,
+    "val_loss": 0.5706
+  },
+  "training_summary": {
+    "total_epochs": 17,
+    "early_stopped": true,
+    "early_stopping_patience": 15,
+    "best_epoch": 0,
+    "train_loss_start": 0.3917,
+    "train_loss_end": 0.2438,
+    "val_loss_start": 0.3250,
+    "val_loss_end": 0.5706
+  },
+  "dataset": {
+    "name": "PeMS-BAY",
+    "num_sensors": 325,
+    "num_timesteps": 17856,
+    "train_samples": 12499,
+    "val_samples": 3571,
+    "test_samples": 1786
+  },
+  "architecture": {
+    "model_type": "GraphReconciliationModel",
+    "gnn_type": "Graph Attention Network",
+    "num_attention_heads": 4,
+    "num_gnn_layers": 3,
+    "hidden_dim": 64,
+    "sequence_length": 12,
+    "prediction_horizon": 12,
+    "hierarchy_levels": ["sensor", "district", "region", "total"],
+    "num_districts": 10,
+    "num_regions": 3,
+    "use_learned_reconciliation": true
+  },
+  "training_config": {
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "optimizer": "AdamW",
+    "weight_decay": 1e-05,
+    "gradient_clip_val": 1.0,
+    "coherence_loss_weight": 0.3,
+    "smoothness_weight": 0.1,
+    "base_loss": "mae",
+    "scheduler": "ReduceLROnPlateau"
+  },
+  "training_history": {
+    "train_loss": [0.3917, 0.3360, 0.3156, 0.3087, 0.3011, 0.2946, 0.2912, 0.2851, 0.2797, 0.2769, 0.2705, 0.2633, 0.2508, 0.2473, 0.2458, 0.2446, 0.2438],
+    "val_loss": [0.3250, 0.4718, 0.4605, 0.4112, 0.4379, 0.5363, 0.4941, 0.4968, 0.4537, 0.5360, 0.5532, 0.5475, 0.5486, 0.5503, 0.5109, 0.5532, 0.5706],
+    "val_mae": [0.3058, 0.4612, 0.4530, 0.3984, 0.4230, 0.5266, 0.4725, 0.4729, 0.4352, 0.5074, 0.5200, 0.5144, 0.5121, 0.5150, 0.4701, 0.5069, 0.5298],
+    "val_rmse": [0.3799, 0.5603, 0.5688, 0.5060, 0.5313, 0.6443, 0.5803, 0.5826, 0.5593, 0.6119, 0.6326, 0.6409, 0.6194, 0.6205, 0.5806, 0.6222, 0.6417]
+  }
+}

@@ -1,0 +1,99 @@
+# Training Configuration
+training:
+  batch_size: 16
+  num_epochs: 100
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  gradient_clip_val: 1.0
+  early_stopping_patience: 15
+  validation_split: 0.2
+  test_split: 0.1
+
+# Model Configuration
+model:
+  # Base GNN parameters
+  input_dim: 1
+  hidden_dim: 64
+  output_dim: 1
+  num_gnn_layers: 3
+  dropout: 0.1
+
+  # Graph Attention parameters
+  num_attention_heads: 4
+  attention_dropout: 0.1
+
+  # Temporal parameters
+  sequence_length: 12
+  prediction_horizon: 12
+
+  # Reconciliation parameters
+  reconciliation_hidden_dim: 32
+  use_learned_reconciliation: true
+  coherence_weight: 0.5
+
+# Data Configuration
+data:
+  num_sensors: 325
+  sample_rate: 5
+  normalize: true
+  normalization_method: "zscore"
+
+  # Hierarchical structure
+  hierarchy_levels:
+    - "sensor"
+    - "district"
+    - "region"
+    - "total"
+
+  # Graph construction
+  adjacency_threshold: 0.1
+  use_distance_weights: true
+  max_neighbors: 10
+
+# Optimization
+optimizer:
+  name: "adamw"
+  betas: [0.9, 0.999]
+  eps: 0.00000001
+  amsgrad: false
+
+scheduler:
+  name: "reduce_on_plateau"
+  mode: "min"
+  factor: 0.5
+  patience: 10
+  min_lr: 0.0000001
+
+# Loss Function
+loss:
+  base_loss: "mae"
+  use_coherence_loss: true
+  coherence_loss_weight: 0.3
+  use_temporal_smoothness: true
+  smoothness_weight: 0.1
+
+# Evaluation Metrics
+metrics:
+  target_mae: 2.5
+  target_rmse: 4.0
+  target_mape: 0.12
+  target_coherence_score: 0.85
+
+# Experiment Tracking
+experiment:
+  name: "graph_reconciliation_traffic"
+  tags:
+    - "pems-bay"
+    - "graph-attention"
+    - "hierarchical-reconciliation"
+  log_every_n_steps: 10
+  save_checkpoints: true
+  checkpoint_dir: "checkpoints"
+
+# Reproducibility
+seed: 42
+
+# Hardware
+device: "cuda"
+num_workers: 0
+pin_memory: true
